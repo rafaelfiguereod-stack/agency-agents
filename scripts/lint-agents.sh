@@ -59,12 +59,11 @@ lint_file() {
     return
   fi
 
-  # 1. Check frontmatter delimiters
+  # 1. Check frontmatter delimiters — skip documentation files (no frontmatter)
+  # install.sh and convert.sh both silently skip non-agent .md files; be consistent.
   local first_line
   first_line=$(head -1 "$file")
   if [[ "$first_line" != "---" ]]; then
-    echo "ERROR $file: missing frontmatter opening ---"
-    errors=$((errors + 1))
     return
   fi
 
